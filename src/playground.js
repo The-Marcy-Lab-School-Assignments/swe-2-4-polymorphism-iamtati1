@@ -1,10 +1,30 @@
-const { MenuItem, Entree, Dessert, printDescriptions } = require('./restaurant-system');
+const { MenuItem, Entree, Dessert, Beverage, printDescriptions } = require('./restaurant-system');
 const { Payment, CreditCardPayment, PayPalPayment, processPayments } = require('./payment-system');
 
 // ------------------------------------
 // --------- Restaurant System --------
 // ------------------------------------
 
+const {
+  MenuItem,
+  Entree,
+  Dessert,
+  Beverage,
+  printDescriptions
+} = require('./restaurant-system');
+
+// ------------------------------------
+// ---------- Payment System ----------
+// ------------------------------------
+
+const {
+  Payment,
+  CreditCardPayment,
+  PayPalPayment,
+  processPayments
+} = require('./payment-system');
+
+// Restaurant test
 const testRestaurant = () => {
   const menu = [
     new Entree('Grilled Salmon', 24, 'fish'),
@@ -14,13 +34,16 @@ const testRestaurant = () => {
   printDescriptions(menu);
 };
 
-// Uncomment this line to test the function.
+// Beverage Test
+const beverage = new Beverage("Fresh Lemonade", 5, "16oz");
+console.log(beverage.name);
+console.log(beverage.price);
+console.log(beverage.size);
+console.log(beverage.getDescription());
+
 testRestaurant();
 
-// ------------------------------------
-// ---------- Payment System ----------
-// ------------------------------------
-
+// Payment test
 const testPayment = () => {
   const payments = [
     new CreditCardPayment(250, 'Tech Store', '1234-5678-9012-3456'),
@@ -32,5 +55,4 @@ const testPayment = () => {
   console.log(`Total amount processed: $${total}`);
 };
 
-// Uncomment this line to test the function.
 testPayment();
